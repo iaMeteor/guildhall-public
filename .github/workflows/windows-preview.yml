@@ -24,10 +24,6 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.26.5'
-          cache: false
       - uses: bufbuild/buf-setup-action@v1
         with:
           version: '1.69.0'
@@ -36,6 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           (cd contracts && buf generate)
+          export GOTOOLCHAIN=go1.26.5
           (cd design/gen && go run .)
           (cd i18n/gen && go run . generate --root ../..)
       - name: Test client core

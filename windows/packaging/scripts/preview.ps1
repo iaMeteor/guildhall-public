@@ -21,7 +21,7 @@ try {
         $rid = 'win-' + $platform.ToLowerInvariant()
         $stage = Join-Path $env:RUNNER_TEMP "msix-$platform"
         dotnet build "$app/GuildHall.App.csproj" -c Release -r $rid --self-contained true `
-            "-p:Platform=$platform" '-p:GenerateAppxPackageOnBuild=true' `
+            "-p:Platform=$platform" '-p:GuildHallPreview=true' '-p:AppxSymbolPackageEnabled=false' `
             '-p:AppxPackageSigningEnabled=false' '-p:AppxBundle=Never' `
             '-p:WindowsAppSDKSelfContained=true' '-p:AppxAutoIncrementPackageRevision=false' `
             '-p:UapAppxPackageBuildMode=SideloadOnly' "-p:AppxPackageDir=$stage\"

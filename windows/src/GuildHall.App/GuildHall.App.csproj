@@ -13,6 +13,7 @@
     <EnableMsixTooling>true</EnableMsixTooling>
     <WindowsPackageType>MSIX</WindowsPackageType>
     <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <GenerateAppxPackageOnBuild Condition="'$(GuildHallPreview)' == 'true'">true</GenerateAppxPackageOnBuild>
     <DefaultLanguage>en-US</DefaultLanguage>
   </PropertyGroup>
 
