@@ -23,7 +23,7 @@ public sealed class AdminAndPhase23Tests
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null)
         {
-            if (File.Exists(Path.Combine(dir.FullName, "AGENTS.md")) &&
+            if (File.Exists(Path.Combine(dir.FullName, "windows", "GuildHall.sln")) &&
                 Directory.Exists(Path.Combine(dir.FullName, "windows", "packaging")))
             {
                 return dir.FullName;
