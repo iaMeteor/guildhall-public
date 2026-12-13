@@ -23,7 +23,7 @@ try {
         dotnet build "$app/GuildHall.App.csproj" -c Release -r $rid --self-contained true `
             "-p:Platform=$platform" '-p:GuildHallPreview=true' '-p:AppxSymbolPackageEnabled=false' `
             '-p:AppxPackageSigningEnabled=false' '-p:AppxBundle=Never' `
-            '-p:WindowsAppSDKSelfContained=true' '-p:AppxAutoIncrementPackageRevision=false' `
+            '-p:AppxAutoIncrementPackageRevision=false' `
             '-p:UapAppxPackageBuildMode=SideloadOnly' "-p:AppxPackageDir=$stage\"
         if ($LASTEXITCODE) { throw "MSIX build failed for $platform" }
         $packages = @(Get-ChildItem -Path $stage -Recurse -Filter '*.msix' -File |

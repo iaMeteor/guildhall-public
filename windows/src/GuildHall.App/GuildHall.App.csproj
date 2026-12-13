@@ -14,6 +14,7 @@
     <WindowsPackageType>MSIX</WindowsPackageType>
     <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
     <GenerateAppxPackageOnBuild Condition="'$(GuildHallPreview)' == 'true'">true</GenerateAppxPackageOnBuild>
+    <WindowsAppSDKSelfContained Condition="'$(GuildHallPreview)' == 'true'">true</WindowsAppSDKSelfContained>
     <DefaultLanguage>en-US</DefaultLanguage>
   </PropertyGroup>
 
