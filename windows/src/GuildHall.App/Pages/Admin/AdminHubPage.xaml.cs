@@ -307,7 +307,7 @@ public sealed partial class AdminHubPage : UserControl
     private async void OnWizardGenerateTokenClicked(object sender, RoutedEventArgs e)
     {
         _nodeWizard.NodeName = string.IsNullOrWhiteSpace(WizardNodeNameBox.Text) ? "win-builder-02" : WizardNodeNameBox.Text;
-        _nodeWizard.SelectedOs = (WizardOsCombo.SelectedItem as ComboBoxItem)?.Tag as string switch
+        _nodeWizard.SelectedOs = ((WizardOsCombo.SelectedItem as ComboBoxItem)?.Tag as string) switch
         {
             "macos" => NodeOs.Macos,
             "linux" => NodeOs.Linux,

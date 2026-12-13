@@ -154,7 +154,7 @@ public sealed partial class BoardPage : UserControl, IWorkspacePage
         }
     }
 
-    private BoardCardDisplayRow[] BuildCardRows(IReadOnlyList<Core.Stores.BacklogItemRecord> items, int columnIndex, GuildLocale locale)
+    private BoardCardDisplayRow[] BuildCardRows(IReadOnlyList<Core.State.Reducers.BacklogItemRecord> items, int columnIndex, GuildLocale locale)
     {
         var cols = BacklogFieldsHelper.DefaultColumns;
         var openLabel = WorkspaceL10n.Format(locale, "common.open");
