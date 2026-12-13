@@ -12,9 +12,18 @@
             VerticalAlignment="Center"
             HorizontalAlignment="Center">
             <StackPanel Spacing="16">
-                <StackPanel Spacing="4">
-                    <TextBlock x:Name="TitleText" Style="{StaticResource GhTitleLargeTextStyle}" />
-                    <TextBlock x:Name="SubtitleText" Style="{StaticResource GhBodyCompactTextStyle}" />
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Image
+                        x:Name="BrandBadgeImage"
+                        Source="ms-appx:///Assets/BrandBadge.png"
+                        Width="48"
+                        Height="48"
+                        Stretch="Uniform"
+                        AutomationProperties.AccessibilityView="Raw" />
+                    <StackPanel Spacing="4" VerticalAlignment="Center">
+                        <TextBlock x:Name="TitleText" Style="{StaticResource GhTitleLargeTextStyle}" />
+                        <TextBlock x:Name="SubtitleText" Style="{StaticResource GhBodyCompactTextStyle}" />
+                    </StackPanel>
                 </StackPanel>
 
                 <StackPanel Spacing="6">

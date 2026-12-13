@@ -1,0 +1,51 @@
+name: Windows preview
+on:
+  push:
+    branches: [codex/windows-preview]
+    paths:
+      - '.github/workflows/windows-preview.yml'
+      - 'windows/**'
+      - 'contracts/**'
+      - 'design/**'
+      - 'i18n/**'
+permissions:
+  contents: read
+concurrency:
+  group: windows-preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.5'
+          cache: false
+      - uses: bufbuild/buf-setup-action@v1
+        with:
+          version: '1.69.0'
+      - name: Generate contracts, theme and strings
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd contracts && buf generate)
+          (cd design/gen && go run .)
+          (cd i18n/gen && go run . generate --root ../..)
+      - name: Test client core
+        run: dotnet test windows/tests/GuildHall.Core.Tests -c Release
+      - name: Build and verify unsigned x64 and ARM64 MSIX packages
+        run: ./windows/packaging/scripts/preview.ps1 -Revision ${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GuildHall-Windows-preview
+          path: windows/dist/preview/*
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

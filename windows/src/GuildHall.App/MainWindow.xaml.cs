@@ -30,6 +30,7 @@ public sealed partial class MainWindow : Window
 
         InitializeComponent();
         ExtendsContentIntoTitleBar = false;
+        TryApplyWindowIcon();
 
         HeaderHubStatusIndicator.Bind(_session.HubStatus, _session.Locale, _session.IsAdmin);
         HeaderHubStatusIndicator.OpenAdminHubRequested += (_, _) =>
@@ -169,5 +170,21 @@ public sealed partial class MainWindow : Window
         _session.HubStatus.PropertyChanged -= OnHubStatusChanged;
         _session.DeepLinkDispatched -= OnDeepLinkDispatched;
         _ = _shellPage?.DisposeSubscriptionsAsync();
+    }
+
+    private void TryApplyWindowIcon()
+    {
+        try
+        {
+            var iconPath = Path.Combine(AppContext.BaseDirectory, "Assets", "AppIcon.ico");
+            if (File.Exists(iconPath))
+            {
+                AppWindow.SetIcon(iconPath);
+            }
+        }
+        catch (Exception)
+        {
+            // Ignore when AppWindow is unavailable in headless/test hosts.
+        }
     }
 }

@@ -30,11 +30,30 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
-                <TextBlock
-                    x:Name="AppTitleText"
+                <StackPanel
                     Grid.Column="0"
-                    Style="{StaticResource GhHeadlineTextStyle}"
-                    VerticalAlignment="Center" />
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    VerticalAlignment="Center">
+                    <Viewbox
+                        Width="20"
+                        Height="20"
+                        AutomationProperties.AccessibilityView="Raw">
+                        <Canvas Width="24" Height="24">
+                            <Path
+                                Data="{StaticResource GhIconGuildMarkPath}"
+                                Stroke="{ThemeResource GhBrandPrimaryBrush}"
+                                StrokeThickness="{StaticResource GhIconStrokeWidth}"
+                                StrokeStartLineCap="Round"
+                                StrokeEndLineCap="Round"
+                                StrokeLineJoin="Round" />
+                        </Canvas>
+                    </Viewbox>
+                    <TextBlock
+                        x:Name="AppTitleText"
+                        Style="{StaticResource GhHeadlineTextStyle}"
+                        VerticalAlignment="Center" />
+                </StackPanel>
 
                 <!-- Drag spacer -->
                 <Border x:Name="TitleBarDragRegion" Grid.Column="1" Background="Transparent" />
