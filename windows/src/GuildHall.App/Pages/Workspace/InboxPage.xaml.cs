@@ -134,7 +134,7 @@ public sealed partial class InboxPage : UserControl, IWorkspacePage
                     _ => "win.inbox.feishu.state.requested",
                 };
                 var stateText = WorkspaceL10n.Format(locale, stateKey);
-                return new InboxFeishuDisplayRow(a.Title, $"{stateText} · {a.Summary}", a.FeishuUrl, openFeishu);
+                return new InboxFeishuDisplayRow(a.Category, $"{stateText} · {a.Summary}", a.FeishuUrl, openFeishu);
             }).ToArray();
         }
         else
